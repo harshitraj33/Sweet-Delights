@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Sweet Delights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-bread-slice"></i> Sweet Delights</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="order.html">My Order</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html">Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="login-box" style="width: 400px; text-align: left; margin: 50px auto;">
+            <h2 style="text-align: center;">User Profile</h2>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            
+            <p><strong><i class="fas fa-user"></i> Name:</strong> <span id="p-name">Loading...</span></p>
+            <p><strong><i class="fas fa-envelope"></i> Email:</strong> <span id="p-email">Loading...</span></p>
+            <p><strong><i class="fas fa-map-marker-alt"></i> Address:</strong> <span id="p-address">Loading...</span></p>
+            
+            <button onclick="logout()" style="width: 100%; background-color: #d32f2f; margin-top: 20px;">Logout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>renderProfile(); updateCartCount();</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status - Sweet Delights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-bread-slice"></i> Sweet Delights</h1>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <div class="container order-status">
+        <h2>Order #10234 Tracking</h2>
+        <p>Your delicious treats are on the way!</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="delivery-bar">0%</div>
+        </div>
+        <p id="time-remaining">Calculating...</p>
+
+        <div style="margin-top: 30px;">
+            <button onclick="startNewOrder()">Simulate New Order (Reset Timer)</button>
+        </div>
+    </div>
+
+    <!-- Floating Socials included here too -->
+    <div class="floating-socials">
+        <a href="#" onclick="copyEmail(event)" class="social-icon" title="Copy Email"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.instagram.com/skconfectionery/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@SKConfectionery" target="_blank" class="social-icon" title="Subscribe on YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>initProgressBar();</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E7CMWKN7W3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-E7CMWKN7W3');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Delights Bakery</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Chatbot Minimize Styles */
+        .chatbot-container {
+            transition: all 0.3s ease;
+        }
+        .chatbot-container.minimized {
+            width: 60px !important;
+            height: 60px !important;
+            border-radius: 50%;
+            bottom: 20px;
+            right: 20px;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .chatbot-container.minimized .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .chatbot-container.minimized .chat-title,
+        .chatbot-container.minimized .chat-body,
+        .chatbot-container.minimized .chat-input-area {
+            display: none !important;
+        }
+        .chatbot-container.minimized .chat-header i {
+            margin: 0;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-bread-slice"></i> Sweet Delights</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="order.html">My Order</a>
+            <a href="login.html">Login</a>
+            <a href="cart.html">Cart <span id="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Fresh from the Oven</h2>
+        <div class="product-grid" id="product-list">
+            <!-- Products injected via JS -->
+        </div>
+    </div>
+
+    <!-- Floating Social Icons -->
+    <div class="floating-socials">
+        <a href="#" onclick="copyEmail(event)" class="social-icon" title="Copy Email">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://www.instagram.com/skconfectionery/" target="_blank" class="social-icon" title="Follow on Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/@SKConfectionery" target="_blank" class="social-icon" title="Subscribe on YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chat-header" onclick="toggleChat()">
+            <i class="fas fa-robot"></i> <span class="chat-title">Bakery Assistant</span>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="message bot-msg">
+                Hello! I can help you choose the perfect treat. Tell me the occasion (e.g., Birthday, Anniversary, Sorry, Valentine).
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type an occasion..." onkeypress="handleChatKey(event)">
+            <button onclick="sendMessage()" style="margin:0; border-radius:0;">Send</button>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Product Name</h2>
+            <p id="modal-desc" style="font-size: 1.1em; margin: 15px 0;">Description goes here.</p>
+            <p id="modal-ing" style="font-style: italic; color: #666; background: #f9f9f9; padding: 10px; border-radius: 5px;">Ingredients list.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize page specific logic
+        renderProducts();
+        updateCartCount();
+
+        function toggleChat() {
+            const chatContainer = document.querySelector('.chatbot-container');
+            chatContainer.classList.toggle('minimized');
+        }
+    </script>
+</body>
+</html>
